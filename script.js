@@ -1,15 +1,23 @@
 // =============================================================
-// 3.06 Reviews: Maple Street Bakery (STARTER)
+// 3.07 Reviews Part 2: Harbor Light Coffee
+// New field: "What did you order?" (column E in the sheet)
+// Bonus: clickable stars, star filter, and sort
 // =============================================================
 
-const API =
-  "https://script.google.com/macros/s/AKfycbwQqPj2djiqeMl61QklCFuq31XcZO4KSJbqFhtqdOKJ_o8j-AbYufjIH70VQRcii9B5vA/exec";
+const API = "PASTE_YOUR_NEW_WEB_APP_URL_HERE";
 
 const form = document.getElementById("review-form");
 const submitButton = document.getElementById("submit-button");
 const message = document.getElementById("message");
 const reviewsBox = document.getElementById("reviews");
 const summary = document.getElementById("summary");
+const filterSelect = document.getElementById("filter");
+const sortSelect = document.getElementById("sort");
+const ratingInput = document.getElementById("rating");
+const starButtons = document.querySelectorAll(".star-btn");
+
+// Keep the loaded reviews in memory so filter/sort doesn't need a new GET
+let allReviews = [];
 
 // ---------------------------------------------------------------
 // Helpers
@@ -32,6 +40,39 @@ function showMessage(text, type) {
   message.className = "message " + type;
 }
 
+function formatDate(value) {
+  const d = new Date(value);
+  if (isNaN(d)) return String(value);
+  return d.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+// ---------------------------------------------------------------
+// BONUS: clickable stars
+// ---------------------------------------------------------------
+
+function setRating(value) {
+  ratingInput.value = value;
+
+  starButtons.forEach(function (button) {
+    const isFilled = Number(button.dataset.value) <= Number(value);
+    button.classList.toggle("filled", isFilled);
+    button.setAttribute(
+      "aria-checked",
+      String(Number(button.dataset.value) === Number(value)),
+    );
+  });
+}
+
+starButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    setRating(button.dataset.value);
+  });
+});
+
 // ---------------------------------------------------------------
 // STEP 1: GET the reviews
 // ---------------------------------------------------------------
@@ -50,42 +91,82 @@ async function loadReviews() {
 // STEP 2: show the reviews on the page
 // ---------------------------------------------------------------
 
-function showReviews(reviews) {
+// BONUS: apply the star filter and the sort choice
+function getVisibleReviews() {
+  let list = allReviews.slice();
+
+  if (filterSelect.value !== "all") {
+    list = list.filter(function (review) {
+      return Number(review.rating) === Number(filterSelect.value);
+    });
+  }
+
+  // The sheet sends newest first, so index order = newest first
+  if (sortSelect.value === "oldest") {
+    list.reverse();
+  } else if (sortSelect.value === "high") {
+    list.sort(function (a, b) {
+      return Number(b.rating) - Number(a.rating);
+    });
+  } else if (sortSelect.value === "low") {
+    list.sort(function (a, b) {
+      return Number(a.rating) - Number(b.rating);
+    });
+  }
+
+  return list;
+}
+
+function showReviews() {
   reviewsBox.innerHTML = "";
 
-  if (reviews.length === 0) {
+  if (allReviews.length === 0) {
     reviewsBox.innerHTML = "No reviews yet.";
     summary.textContent = "Be the first to leave a review!";
     return;
   }
 
+  // The average always uses ALL reviews, not just the filtered ones
   let total = 0;
-
-  reviews.forEach(function (review) {
+  allReviews.forEach(function (review) {
     total += Number(review.rating);
+  });
+  const average = (total / allReviews.length).toFixed(1);
+
+  summary.textContent =
+    allReviews.length + " reviews · Average rating: " + average + "/5";
+
+  const visible = getVisibleReviews();
+
+  if (visible.length === 0) {
+    reviewsBox.innerHTML = "No reviews match that filter.";
+    return;
+  }
+
+  visible.forEach(function (review) {
+    // NEW FIELD: show "What did you order?" on the card (only if filled in)
+    const orderHtml = review.order
+      ? `<div class="order">Ordered: ${clean(review.order)}</div>`
+      : "";
 
     reviewsBox.innerHTML += `
       <div class="review">
         <h3>${clean(review.name)}</h3>
         <div class="stars">${stars(review.rating)}</div>
         <p>${clean(review.comment)}</p>
-        <div class="date">${clean(review.date)}</div>
+        ${orderHtml}
+        <div class="date">${clean(formatDate(review.date))}</div>
       </div>
     `;
   });
-
-  const average = (total / reviews.length).toFixed(1);
-
-  summary.textContent =
-    reviews.length + " reviews · Average rating: " + average + "/5";
 }
 
 async function startReviews() {
   reviewsBox.innerHTML = "Loading Reviews...";
 
   try {
-    const reviews = await loadReviews();
-    showReviews(reviews);
+    allReviews = await loadReviews();
+    showReviews();
   } catch (error) {
     console.log(error);
     reviewsBox.innerHTML = "Could not load reviews.";
@@ -116,12 +197,16 @@ async function postReview(event) {
 
   const review = {
     name: document.getElementById("name").value.trim(),
-    rating: Number(document.getElementById("rating").value),
+    rating: Number(ratingInput.value),
     comment: document.getElementById("comment").value.trim(),
+    order: document.getElementById("order").value.trim(), // NEW FIELD
   };
 
-  if (review.name === "" || review.comment === "") {
-    showMessage("Add your name and a review first.", "error");
+  if (review.name === "" || review.comment === "" || review.order === "") {
+    showMessage(
+      "Add your name, what you ordered, and a review first.",
+      "error",
+    );
     return;
   }
 
@@ -142,6 +227,7 @@ async function postReview(event) {
     );
 
     form.reset();
+    setRating(""); // clear the clickable stars
     await startReviews();
   } catch (error) {
     console.error(error);
@@ -157,3 +243,5 @@ async function postReview(event) {
 
 startReviews();
 form.addEventListener("submit", postReview);
+filterSelect.addEventListener("change", showReviews);
+sortSelect.addEventListener("change", showReviews);

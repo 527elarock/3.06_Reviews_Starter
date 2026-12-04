@@ -3,62 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maple Street Bakery · Reviews</title>
+  <title>Harbor Light Coffee · Reviews</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 
-  <header class="hero">
-    <p class="kicker">Since 1987</p>
-    <h1>Maple Street Bakery</h1>
-    <p>Fresh bread, warm cookies, and a corner table with your name on it.</p>
+  <nav class="topbar">
+    <a class="brand" href="#top">
+      <img src="images/logo.svg" alt="Harbor Light Coffee logo" width="40" height="40">
+      <span>Harbor Light Coffee</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+      <a href="#reviews-section" class="nav-cta">Reviews</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-text">
+      <p class="kicker">Small-batch roasters · Est. 2016</p>
+      <h1>Coffee worth<br>coming back for.</h1>
+      <p class="lead">Roasted in the back, poured up front, and enjoyed by the window with a view of the water.</p>
+      <a class="button" href="#reviews-section">Read the reviews</a>
+    </div>
+    <img class="hero-img" src="images/hero.svg" alt="Illustration of a coffee cup with steam beside a lighthouse">
   </header>
 
-  <main class="layout">
+  <main>
 
-    <!-- The form: what we SEND with POST -->
-    <section class="panel" aria-labelledby="form-title">
-      <h2 id="form-title">Leave a review</h2>
-
-      <form id="review-form" novalidate>
-        <label for="name">Your name</label>
-        <input type="text" id="name" maxlength="40" autocomplete="given-name">
-
-        <label for="rating">Rating</label>
-        <select id="rating">
-          <option value="">Choose…</option>
-          <option value="5">★★★★★  5, Loved it</option>
-          <option value="4">★★★★  4, Really good</option>
-          <option value="3">★★★  3, It was OK</option>
-          <option value="2">★★  2, Not great</option>
-          <option value="1">★  1, Didn't like it</option>
-        </select>
-
-        <label for="comment">Your review</label>
-        <textarea id="comment" rows="4" maxlength="300"></textarea>
-
-        <button type="submit" id="submit-button">Post review</button>
-      </form>
-
-      <p id="message" class="message" role="status"></p>
+    <!-- NEW CONTENT: About -->
+    <section class="about" id="about">
+      <img src="images/beans.svg" alt="Illustration of coffee beans and a roasting scoop" width="420" height="320">
+      <div>
+        <h2>Our story</h2>
+        <p>Harbor Light started as one small roaster and a handful of regulars. Today we still roast every batch ourselves, buy directly from farms we trust, and bake pastries each morning.</p>
+        <p>Stop in, grab the corner seat, and stay as long as you like.</p>
+      </div>
     </section>
 
-    <!-- The list: what we ASK for with GET -->
-    <section class="panel" aria-labelledby="reviews-title">
-      <h2 id="reviews-title">What people are saying</h2>
-      <p id="summary" class="summary"></p>
-      <div id="reviews" class="reviews"></div>
+    <!-- NEW CONTENT: Menu -->
+    <section class="menu" id="menu">
+      <h2>Customer favorites</h2>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <h3>Harbor Latte</h3>
+          <p>Espresso, steamed milk, and a touch of honey.</p>
+          <span class="price">$5.25</span>
+        </article>
+        <article class="menu-item">
+          <h3>Cold Brew</h3>
+          <p>Steeped for 18 hours. Smooth and strong.</p>
+          <span class="price">$4.75</span>
+        </article>
+        <article class="menu-item">
+          <h3>Maple Oat Scone</h3>
+          <p>Baked fresh every morning in small batches.</p>
+          <span class="price">$3.75</span>
+        </article>
+        <article class="menu-item">
+          <h3>Breakfast Sandwich</h3>
+          <p>Egg, cheddar, and herbs on a toasted roll.</p>
+          <span class="price">$7.50</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEW CONTENT: Hours + location -->
+    <section class="visit" id="visit">
+      <div class="visit-card">
+        <h2>Hours</h2>
+        <ul class="hours">
+          <li><span>Mon – Fri</span><span>6:30 am – 5:00 pm</span></li>
+          <li><span>Saturday</span><span>7:00 am – 6:00 pm</span></li>
+          <li><span>Sunday</span><span>8:00 am – 3:00 pm</span></li>
+        </ul>
+      </div>
+      <div class="visit-card">
+        <h2>Find us</h2>
+        <p>128 Lantern Way<br>Harbor Town, NJ 07700</p>
+        <p class="muted">Free parking behind the building.</p>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews-section" id="reviews-section">
+      <h2 class="section-title">Reviews</h2>
+
+      <div class="layout">
+
+        <!-- The form: what we SEND with POST -->
+        <section class="panel" aria-labelledby="form-title">
+          <h3 id="form-title">Leave a review</h3>
+
+          <form id="review-form" novalidate>
+            <label for="name">Your name</label>
+            <input type="text" id="name" maxlength="40" autocomplete="given-name">
+
+            <!-- BONUS: clickable stars (fills the hidden #rating input) -->
+            <span class="label" id="rating-label">Rating</span>
+            <div class="star-picker" id="star-picker" role="radiogroup" aria-labelledby="rating-label">
+              <button type="button" class="star-btn" data-value="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+              <button type="button" class="star-btn" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn" data-value="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+            </div>
+            <input type="hidden" id="rating" value="">
+
+            <!-- NEW FIELD: what did you order? -->
+            <label for="order">What did you order?</label>
+            <input type="text" id="order" maxlength="60" placeholder="e.g. Harbor Latte">
+
+            <label for="comment">Your review</label>
+            <textarea id="comment" rows="4" maxlength="300"></textarea>
+
+            <button type="submit" id="submit-button">Post review</button>
+          </form>
+
+          <p id="message" class="message" role="status"></p>
+        </section>
+
+        <!-- The list: what we ASK for with GET -->
+        <section class="panel" aria-labelledby="reviews-title">
+          <h3 id="reviews-title">What people are saying</h3>
+          <p id="summary" class="summary"></p>
+
+          <!-- BONUS: filter + sort -->
+          <div class="controls">
+            <label for="filter">Show
+              <select id="filter">
+                <option value="all">All ratings</option>
+                <option value="5">5 stars</option>
+                <option value="4">4 stars</option>
+                <option value="3">3 stars</option>
+                <option value="2">2 stars</option>
+                <option value="1">1 star</option>
+              </select>
+            </label>
+            <label for="sort">Sort
+              <select id="sort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="high">Highest rated</option>
+                <option value="low">Lowest rated</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="reviews" class="reviews"></div>
+        </section>
+
+      </div>
     </section>
 
   </main>
 
   <footer>
-    <p>Maple Street Bakery · Web Design 3 · Made by Ethan LaRock
-
-    </p>
+    <p>Harbor Light Coffee · Web Design 3 · Made by Ethan LaRock</p>
+    <p class="muted">Class project, not affiliated with any real business.</p>
   </footer>
 
 </body>
