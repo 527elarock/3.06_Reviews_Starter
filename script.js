@@ -4,7 +4,8 @@
 // Bonus: clickable stars, star filter, and sort
 // =============================================================
 
-const API = "PASTE_YOUR_NEW_WEB_APP_URL_HERE";
+const API =
+  "https://script.google.com/macros/s/AKfycbz2tkH2Ge2l2W-zKO60Yx5vQitMHFkTFyETT6txsk5-qxixNv1gxLNaqaNZ6zsCJs-u/exec";
 
 const form = document.getElementById("review-form");
 const submitButton = document.getElementById("submit-button");
